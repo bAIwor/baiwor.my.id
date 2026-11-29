@@ -97,6 +97,34 @@
       backdrop-filter: blur(4px);
     }
 
+    /* Solid navbar setelah 60px scroll via scroll-driven animation;
+       JS scroll listener di bawah adalah fallback-nya. */
+    @keyframes nav-solid {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        nav::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: rgba(8, 8, 8, 0.97);
+          pointer-events: none;
+          z-index: -1;
+          animation: nav-solid auto linear both;
+          animation-timeline: scroll(root);
+          animation-range: 0px 60px;
+        }
+      }
+    }
+
     .nav-logo {
       display: flex;
       align-items: center;
@@ -203,7 +231,12 @@
       flex: 1;
       max-width: 580px;
       padding-top: 80px;
-      animation: fadeSlideUp 1s ease both;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-content {
+        animation: fadeSlideUp 1s ease both;
+      }
     }
 
     @keyframes fadeSlideUp {
@@ -241,7 +274,12 @@
       border-radius: 50%;
       background: var(--red-bright);
       box-shadow: 0 0 8px var(--red-bright);
-      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-badge::before {
+        animation: blink 1.4s ease-in-out infinite;
+      }
     }
 
     @keyframes blink {
@@ -386,8 +424,13 @@
       align-items: flex-end;
       min-height: 100vh;
       padding-top: 60px;
-      animation: fadeIn 1.2s ease both;
-      animation-delay: 0.3s;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-mascot {
+        animation: fadeIn 1.2s ease both;
+        animation-delay: 0.3s;
+      }
     }
 
     @keyframes fadeIn {
@@ -406,7 +449,12 @@
       max-width: 100%;
       object-fit: contain;
       filter: drop-shadow(0 0 60px rgba(201, 168, 76, 0.25)) drop-shadow(0 0 120px rgba(201, 168, 76, 0.1));
-      animation: float 4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-mascot img {
+        animation: float 4s ease-in-out infinite;
+      }
     }
 
     @keyframes float {
@@ -571,7 +619,12 @@
         0 0 0 1px rgba(201, 168, 76, 0.3),
         0 0 40px rgba(201, 168, 76, 0.2),
         0 0 80px rgba(201, 168, 76, 0.08);
-      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .about-logo-display img {
+        animation: pulse-glow 3s ease-in-out infinite;
+      }
     }
 
     @keyframes pulse-glow {
@@ -943,9 +996,14 @@
       width: 8px;
       height: 14px;
       background: var(--gold);
-      animation: cursor-blink 1s step-end infinite;
       vertical-align: middle;
       margin-left: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .t-cursor {
+        animation: cursor-blink 1s step-end infinite;
+      }
     }
 
     @keyframes cursor-blink {
@@ -1123,6 +1181,39 @@
       transform: translateY(0);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        transform: none;
+        transition: opacity 0.7s ease;
+      }
+    }
+
+    /* Scroll reveal via CSS scroll-driven animation (modern-web-guidance);
+       the IntersectionObserver script is the fallback for unsupported browsers. */
+    @keyframes reveal-in {
+      from {
+        opacity: 0;
+        translate: 0 30px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .reveal {
+          animation: reveal-in auto linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 70%;
+          transform: none;
+          transition: none;
+        }
+      }
+    }
+
     /* ===== MOBILE ===== */
     @media (max-width: 768px) {
       nav {
@@ -1279,6 +1370,11 @@
       padding: 10px 4px 20px;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
+    }
+
+    .pose-track:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
     }
 
     .pose-track::-webkit-scrollbar {
@@ -1505,6 +1601,35 @@
       opacity: 0.95;
       visibility: visible;
       transform: translateY(0);
+    }
+
+    /* Back-to-top via scroll-driven animation (60-300px);
+       JS scroll listener adalah fallback. :not(.visible) menjaga perilaku
+       "selalu tampil" di halaman pendek (JS menambah class .visible). */
+    @keyframes gun-show {
+      from {
+        opacity: 0;
+        translate: 0 16px;
+        visibility: hidden;
+      }
+
+      to {
+        opacity: 0.95;
+        translate: 0 0;
+        visibility: visible;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        #gununganTop:not(.visible) {
+          animation: gun-show auto linear both;
+          animation-timeline: scroll(root);
+          animation-range: 60px 300px;
+          transform: none;
+          transition: none;
+        }
+      }
     }
 
     #gununganTop:hover {
@@ -1743,6 +1868,8 @@
 
   </style>
 
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
   <!-- ═══ LOCAL SEO — bAIwor Banyumas ═══ -->
   <!-- Geo Tags -->
   <meta name="geo.region" content="ID-JT">
@@ -1866,7 +1993,7 @@
   <!-- NAVBAR -->
   <nav>
     <a href="/" class="nav-logo" aria-label="bAIwor Home">
-      <img src="baiwor_pp_128.png" alt="bAIwor logo">
+      <img src="baiwor_pp_128.png" alt="bAIwor logo" width="128" height="128">
       <span class="nav-brand">b<span>AI</span>wor</span>
     </a>
     <ul class="nav-links">
@@ -1916,7 +2043,10 @@
     </div>
 
     <div class="hero-mascot">
-      <img src="maskot_baiwor.png" alt="Maskot bAIwor — Robot Bawor AI">
+      <picture>
+        <source srcset="maskot_baiwor.webp" type="image/webp">
+        <img src="maskot_baiwor.png" alt="Maskot bAIwor — Robot Bawor AI" width="1086" height="1448" fetchpriority="high">
+      </picture>
     </div>
     <div class="hero-glow"></div>
   </section>
@@ -1951,7 +2081,7 @@
       </div>
       <div class="clouder-grid">
         <div class="clouder-media">
-          <img src="gmi_clouder_announce.png" alt="Wijang Hartoto - GMI Clouder Official Announcement" class="clouder-img">
+          <picture><source srcset="gmi_clouder_announce.webp" type="image/webp"><img src="gmi_clouder_announce.png" alt="Wijang Hartoto - GMI Clouder Official Announcement" class="clouder-img" width="1200" height="1200" loading="lazy"></picture>
         </div>
         <div class="clouder-content">
           <div class="clouder-sub">// GMI Cloud Ambassador Program</div>
@@ -2013,7 +2143,7 @@
         </div>
       </div>
       <div class="about-logo-display reveal">
-        <img src="bAIwor_pp.png" alt="Logo bAIwor">
+        <picture><source srcset="bAIwor_pp.webp" type="image/webp"><img src="bAIwor_pp.png" alt="Logo bAIwor" width="1254" height="1254" loading="lazy"></picture>
       </div>
     </div>
   </section>
@@ -2342,12 +2472,12 @@
 
     <div class="pose-controls reveal">
       <div class="pose-track-wrapper">
-        <div class="pose-track" id="poseTrack">
+        <div class="pose-track" id="poseTrack" tabindex="0" role="region" aria-label="Galeri pose bAIwor">
 
           <div class="pose-card">
             <span class="pose-badge">01 · Sambute</span>
             <div class="pose-img-wrap">
-              <img src="pose/baiwor_pose_salam_dada.webp" alt="bAIwor Sugeng Rawuh" loading="lazy">
+              <img src="pose/baiwor_pose_salam_dada.webp" alt="bAIwor Sugeng Rawuh" loading="lazy" width="600" height="822">
             </div>
             <div class="pose-title">Sugeng Rawuh</div>
             <p class="pose-desc">Tangan ing dhadha, asung pambagya kanti tulus, grapyak, lan lembah manah.</p>
@@ -2356,7 +2486,7 @@
           <div class="pose-card">
             <span class="pose-badge">02 · Adab</span>
             <div class="pose-img-wrap">
-              <img src="pose/baiwor_pose_hormat.webp" alt="bAIwor Salam Takzim" loading="lazy">
+              <img src="pose/baiwor_pose_hormat.webp" alt="bAIwor Salam Takzim" loading="lazy" width="600" height="822">
             </div>
             <div class="pose-title">Salam Takzim</div>
             <p class="pose-desc">Sikep kurmat ngugemi paugeran budi pakerti lan tatakrama luhur arek Banyumas.</p>
@@ -2365,7 +2495,7 @@
           <div class="pose-card">
             <span class="pose-badge">03 · Sigrak</span>
             <div class="pose-img-wrap">
-              <img src="pose/baiwor_pose_semangat.webp" alt="bAIwor Arek Banyumas" loading="lazy">
+              <img src="pose/baiwor_pose_semangat.webp" alt="bAIwor Arek Banyumas" loading="lazy" width="600" height="822">
             </div>
             <div class="pose-title">Arek Banyumas</div>
             <p class="pose-desc">Koboring tekad cancut taliwanda, makarya bebarengan mbangun kemajuan daerah.</p>
@@ -2374,7 +2504,7 @@
           <div class="pose-card">
             <span class="pose-badge">04 · Cabaka</span>
             <div class="pose-img-wrap">
-              <img src="pose/baiwor_pose_kepal_maju.webp" alt="bAIwor Lugas & Berani" loading="lazy">
+              <img src="pose/baiwor_pose_kepal_maju.webp" alt="bAIwor Lugas & Berani" loading="lazy" width="600" height="822">
             </div>
             <div class="pose-title">Lugas & Berani</div>
             <p class="pose-desc">Jujur apa anane, cabaka tanpa tedheng aling-aling minangka jati dhiri sejati Bawor.</p>
@@ -2383,7 +2513,7 @@
           <div class="pose-card">
             <span class="pose-badge">05 · Wibawa</span>
             <div class="pose-img-wrap">
-              <img src="pose/baiwor_pose_sedekap.webp" alt="bAIwor Prasaja & Bijak" loading="lazy">
+              <img src="pose/baiwor_pose_sedekap.webp" alt="bAIwor Prasaja & Bijak" loading="lazy" width="600" height="822">
             </div>
             <div class="pose-title">Prasaja & Bijak</div>
             <p class="pose-desc">Menep ing rasa, tenang lan wicaksana ngadhepi tantangan teknologi jaman anyar.</p>
@@ -2392,7 +2522,7 @@
           <div class="pose-card">
             <span class="pose-badge">06 · Tresna</span>
             <div class="pose-img-wrap">
-              <img src="pose/baiwor_pose_love_dada.webp" alt="bAIwor Tresna Banyumas" loading="lazy">
+              <img src="pose/baiwor_pose_love_dada.webp" alt="bAIwor Tresna Banyumas" loading="lazy" width="600" height="822">
             </div>
             <div class="pose-title">Tresna Banyumas</div>
             <p class="pose-desc">Katresnan sejati marang bumi Banyumas, tradisi leluhur, lan sedulur kabeh.</p>
@@ -2401,7 +2531,7 @@
           <div class="pose-card">
             <span class="pose-badge">07 · Moderen</span>
             <div class="pose-img-wrap">
-              <img src="pose/baiwor_pose_love_atas.webp" alt="bAIwor Sarangheo Gen-Z" loading="lazy">
+              <img src="pose/baiwor_pose_love_atas.webp" alt="bAIwor Sarangheo Gen-Z" loading="lazy" width="600" height="822">
             </div>
             <div class="pose-title">Sarangheo Gen-Z</div>
             <p class="pose-desc">Sentuhan ceria kekinian, nyawijekake kabudayan tradisi klawan tren generasi anyar.</p>
@@ -2439,7 +2569,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo-wrap">
-          <img src="baiwor_pp_128.png" alt="bAIwor Logo">
+          <img src="baiwor_pp_128.png" alt="bAIwor Logo" width="128" height="128" loading="lazy">
           <div>
             <div class="footer-title">b<span class="ai">AI</span><span class="wor">wor</span></div>
             <div
@@ -2496,25 +2626,33 @@
   <script src="/chat-bubble.js?v=7"></script>
 
   <script>
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
+    // Scroll reveal — CSS scroll-driven animation menangani ini bila didukung;
+    // IntersectionObserver di bawah adalah fallback (modern-web-guidance).
+    if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => observer.observe(el));
+    }
 
-    // Smooth navbar background
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-      nav.style.background = window.scrollY > 60
-        ? 'rgba(8,8,8,0.97)'
-        : 'linear-gradient(180deg, rgba(8,8,8,0.98) 0%, rgba(8,8,8,0) 100%)';
-    });
+    // Smooth navbar background — CSS scroll-driven animation menangani ini bila
+    // didukung; listener ini hanya fallback (modern-web-guidance).
+    if (!CSS.supports('animation-timeline: scroll()') ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        nav.style.background = window.scrollY > 60
+          ? 'rgba(8,8,8,0.97)'
+          : 'linear-gradient(180deg, rgba(8,8,8,0.98) 0%, rgba(8,8,8,0) 100%)';
+      }, { passive: true });
+    }
 
     // Mobile nav toggle
     (function () {
@@ -2557,22 +2695,32 @@
       if (navPrev) navPrev.addEventListener('click', function () { slide(-1); });
       if (navNext) navNext.addEventListener('click', function () { slide(1); });
 
-      // Update dots & counter on scroll
-      var scrollTimeout;
-      track.addEventListener('scroll', function () {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(function () {
-          var step = getScrollStep();
-          var idx = Math.round(track.scrollLeft / step);
-          if (idx < 0) idx = 0;
-          if (idx >= dots.length) idx = dots.length - 1;
+      // Update dots & counter — scrollsnapchange bila didukung (modern-web-guidance),
+      // listener scroll debounce sebagai fallback.
+      function updateDots(idx) {
+        if (idx < 0) idx = 0;
+        if (idx >= dots.length) idx = dots.length - 1;
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('active', i === idx);
+        });
+        if (counter) counter.textContent = (idx + 1) + ' / ' + dots.length;
+      }
 
-          dots.forEach(function (dot, i) {
-            dot.classList.toggle('active', i === idx);
-          });
-          if (counter) counter.textContent = (idx + 1) + ' / ' + dots.length;
-        }, 50);
-      });
+      if ('onscrollsnapchange' in HTMLElement.prototype) {
+        track.addEventListener('scrollsnapchange', function (e) {
+          var t = e.snapTargetInline;
+          var idx = Array.prototype.indexOf.call(track.children, t);
+          if (idx >= 0) updateDots(idx);
+        });
+      } else {
+        var scrollTimeout;
+        track.addEventListener('scroll', function () {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(function () {
+            updateDots(Math.round(track.scrollLeft / getScrollStep()));
+          }, 50);
+        }, { passive: true });
+      }
 
       // Dot click navigation
       dots.forEach(function (dot, i) {
@@ -2585,7 +2733,10 @@
 
   <!-- GUNUNGAN BACK-TO-TOP -->
   <a id="gununganTop" href="#top" aria-label="Kembali ke atas">
-    <img src="/baiwor_gunungan.png" alt="bAIwor Gunungan — kembali ke atas">
+    <picture>
+      <source srcset="/baiwor_gunungan.webp" type="image/webp">
+      <img src="/baiwor_gunungan.png" alt="bAIwor Gunungan — kembali ke atas" width="260" height="356" loading="lazy">
+    </picture>
   </a>
   <script>
     (function () {
@@ -2595,11 +2746,13 @@
       var winH = window.innerHeight;
       if (docH <= winH + 250) {
         gun.classList.add('visible');
-      } else {
+      } else if (!CSS.supports('animation-timeline: scroll()') ||
+                 matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Fallback bila CSS scroll-driven animation tak tersedia (modern-web-guidance)
         window.addEventListener('scroll', function () {
           if (window.scrollY > 300) gun.classList.add('visible');
           else gun.classList.remove('visible');
-        });
+        }, { passive: true });
       }
       gun.addEventListener('click', function (e) {
         e.preventDefault();
