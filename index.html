@@ -442,10 +442,19 @@
       }
     }
 
+    .hero-mascot picture {
+      display: flex;
+      justify-content: center;
+      inline-size: 100%;
+    }
+
     .hero-mascot img {
+      display: block;
       max-height: 90vh;
       width: auto;
+      height: auto;
       max-width: 100%;
+      aspect-ratio: 1086 / 1448;
       object-fit: contain;
       filter: drop-shadow(0 0 60px rgba(201, 168, 76, 0.25)) drop-shadow(0 0 120px rgba(201, 168, 76, 0.1));
     }
@@ -621,9 +630,17 @@
       align-items: center;
     }
 
+    .about-logo-display picture {
+      display: flex;
+      justify-content: center;
+      inline-size: 100%;
+    }
+
     .about-logo-display img {
-      width: min(220px, 55%);
-      height: auto;
+      display: block;
+      inline-size: min(320px, 85%);
+      block-size: auto;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
       box-shadow:
         0 0 0 1px rgba(201, 168, 76, 0.3),
@@ -1161,6 +1178,7 @@
 
       .hero-mascot {
         min-height: auto;
+        inline-size: 100%;
         padding: 20px 0;
       }
 
