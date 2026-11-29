@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Primbon bAIwor — Cek Weton & Watak | Kitab Betaljemur Adammakna</title>
   <meta name="description" content="Cek weton dan watakmu berdasarkan Kitab Primbon Betaljemur Adammakna — warisan primbon Jawa yang didigitalisasi oleh bAIwor, AI Agent Banyumas. Masukkan tanggal lahir, ketahui watak harimu.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2318'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Georgia,serif' font-size='58' font-weight='700' fill='%23d4a017'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080808'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Georgia,serif' font-size='58' font-weight='700' fill='%23c9a84c'%3Eb%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="../baiwor_pp_128.png">
   <link rel="canonical" href="https://baiwor.my.id/primbon/">
   <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://baiwor.my.id/primbon/">
   <meta property="og:title" content="Primbon bAIwor — Cek Weton & Watak | Kitab Betaljemur Adammakna">
   <meta property="og:description" content="Cek weton dan watakmu berdasarkan Kitab Primbon Betaljemur Adammakna — warisan primbon Jawa yang didigitalisasi oleh bAIwor.">
-  <link rel="stylesheet" href="/shared.css?v=7">
+  <link rel="stylesheet" href="/shared.css?v=8">
   <style>
     /* ===== PRIMBON — local styles ===== */
     .pb-ornament {
@@ -36,13 +36,13 @@
     .pb-ornament::after { background: linear-gradient(90deg, var(--gold), transparent); }
     .pb-diamond {
       width: 10px; height: 10px; transform: rotate(45deg);
-      background: var(--gold); box-shadow: 0 0 14px rgba(212,160,23,.7);
+      background: var(--gold); box-shadow: 0 0 14px rgba(201, 168, 76,.7);
     }
     .pb-hero { text-align: center; padding: 16px 16px 36px; position: relative; }
     .pb-hero-eyebrow {
       display: inline-block; font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
-      color: var(--gold-l); border: 1px solid rgba(212,160,23,.35); border-radius: 999px;
-      padding: 7px 18px; margin-bottom: 14px; background: rgba(212,160,23,.06);
+      color: var(--gold-l); border: 1px solid rgba(201, 168, 76,.35); border-radius: 999px;
+      padding: 7px 18px; margin-bottom: 14px; background: rgba(201, 168, 76,.06);
     }
     .pb-title {
       font-family: var(--font-head); font-size: clamp(44px, 8vw, 84px);
@@ -71,15 +71,15 @@
       display: inline-block; margin-top: 30px; padding: 14px 34px; border-radius: 999px;
       background: linear-gradient(135deg, var(--gold), var(--gold-l)); color: var(--ink);
       font-weight: 600; font-size: 16px; text-decoration: none;
-      box-shadow: 0 6px 24px rgba(212,160,23,.35); transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 6px 24px rgba(201, 168, 76,.35); transition: transform .2s, box-shadow .2s;
     }
-    .pb-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,160,23,.45); text-decoration: none; }
+    .pb-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201, 168, 76,.45); text-decoration: none; }
 
     /* calculator */
     .pb-calc {
       max-width: 680px; margin: 0 auto; padding: 34px 30px;
-      background: linear-gradient(160deg, rgba(26,52,35,.85), rgba(10,28,16,.9));
-      border: 1px solid rgba(212,160,23,.28); border-radius: 24px;
+      background: linear-gradient(160deg, rgba(20, 20, 20,.85), rgba(8, 8, 8,.9));
+      border: 1px solid rgba(201, 168, 76,.28); border-radius: 24px;
       box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,201,74,.12);
       backdrop-filter: blur(8px);
     }
@@ -92,20 +92,20 @@
       display: block; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
       color: var(--gold-l); margin-bottom: 8px; text-align: center;
     }
-    .pb-field input[type="date"] {
+    .pb-field input[type="text"] {
       width: 100%; padding: 14px 16px; border-radius: 14px;
-      border: 1px solid rgba(212,160,23,.35); background: rgba(10,28,16,.6);
+      border: 1px solid rgba(201, 168, 76,.35); background: rgba(8, 8, 8,.6);
       color: var(--cream); font-family: var(--font-body); font-size: 17px;
       color-scheme: dark; outline: none; transition: border-color .2s, box-shadow .2s;
     }
-    .pb-field input[type="date"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,160,23,.15); }
+    .pb-field input[type="text"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 168, 76,.15); }
     .pb-btn {
       width: 100%; margin-top: 22px; padding: 15px; border: none; border-radius: 14px;
       background: linear-gradient(135deg, var(--gold), var(--gold-l)); color: var(--ink);
       font-family: var(--font-body); font-size: 17px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(212,160,23,.35); transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 6px 20px rgba(201, 168, 76,.35); transition: transform .15s, box-shadow .15s;
     }
-    .pb-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212,160,23,.5); }
+    .pb-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(201, 168, 76,.5); }
     .pb-btn:active { transform: translateY(0); }
     .pb-err {
       display: none; margin-top: 14px; text-align: center; color: #ffb0b0;
@@ -119,10 +119,10 @@
     @keyframes pbIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
     .pb-result-head {
       text-align: center; padding: 26px 20px 22px;
-      border: 1px solid rgba(212,160,23,.4); border-radius: 20px;
+      border: 1px solid rgba(201, 168, 76,.4); border-radius: 20px;
       background:
-        radial-gradient(ellipse at top, rgba(212,160,23,.14), transparent 65%),
-        rgba(10,28,16,.55);
+        radial-gradient(ellipse at top, rgba(201, 168, 76,.14), transparent 65%),
+        rgba(8, 8, 8,.55);
     }
     .pb-weton {
       font-family: var(--font-head); font-size: clamp(34px, 6.5vw, 54px); font-weight: 700;
@@ -132,23 +132,23 @@
     .pb-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
     .pb-chip {
       font-size: 13.5px; padding: 7px 15px; border-radius: 999px;
-      border: 1px solid rgba(212,160,23,.4); color: var(--gold-l);
-      background: rgba(212,160,23,.08);
+      border: 1px solid rgba(201, 168, 76,.4); color: var(--gold-l);
+      background: rgba(201, 168, 76,.08);
     }
     .pb-chip b { color: var(--gold-xl); }
     .pb-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
     @media (max-width: 620px) { .pb-cards { grid-template-columns: 1fr; } }
     .pb-wcard {
-      padding: 20px; border-radius: 16px; border: 1px solid rgba(212,160,23,.22);
-      background: rgba(18,41,27,.6); transition: transform .2s, border-color .2s;
+      padding: 20px; border-radius: 16px; border: 1px solid rgba(201, 168, 76,.22);
+      background: rgba(20, 20, 20,.6); transition: transform .2s, border-color .2s;
     }
-    .pb-wcard:hover { transform: translateY(-3px); border-color: rgba(212,160,23,.5); }
+    .pb-wcard:hover { transform: translateY(-3px); border-color: rgba(201, 168, 76,.5); }
     .pb-wcard .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .pb-medal {
       width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 19px;
-      background: linear-gradient(135deg, rgba(212,160,23,.25), rgba(212,160,23,.08));
-      border: 1px solid rgba(212,160,23,.45); color: var(--gold-l);
+      background: linear-gradient(135deg, rgba(201, 168, 76,.25), rgba(201, 168, 76,.08));
+      border: 1px solid rgba(201, 168, 76,.45); color: var(--gold-l);
     }
     .pb-wcard .t { font-family: var(--font-head); font-size: 17px; color: var(--gold-xl); }
     .pb-wcard .e { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white-dim); }
@@ -167,7 +167,7 @@
     .pb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .pb-stat {
       text-align: center; padding: 22px 10px; border-radius: 16px;
-      border: 1px solid rgba(212,160,23,.25); background: rgba(18,41,27,.6);
+      border: 1px solid rgba(201, 168, 76,.25); background: rgba(20, 20, 20,.6);
     }
     .pb-stat .n {
       font-family: var(--font-head); font-size: 34px; font-weight: 700;
@@ -179,14 +179,14 @@
     /* roadmap chips */
     .pb-next { display: flex; flex-wrap: wrap; gap: 12px; }
     .pb-next .chip {
-      padding: 12px 20px; border-radius: 14px; border: 1px dashed rgba(212,160,23,.35);
-      color: var(--white-dim); font-size: 14.5px; background: rgba(18,41,27,.5);
+      padding: 12px 20px; border-radius: 14px; border: 1px dashed rgba(201, 168, 76,.35);
+      color: var(--white-dim); font-size: 14.5px; background: rgba(20, 20, 20,.5);
       display: flex; align-items: center; gap: 9px;
     }
     .pb-next .chip .lock { color: var(--gold-l); }
 
     .pb-footer {
-      margin-top: 70px; border-top: 1px solid rgba(212,160,23,.2);
+      margin-top: 70px; border-top: 1px solid rgba(201, 168, 76,.2);
       padding: 30px 20px 40px; text-align: center; color: var(--white-dim); font-size: 13.5px;
     }
     .pb-footer .b { font-family: var(--font-head); color: var(--gold-l); font-size: 16px; margin-bottom: 6px; }
@@ -250,13 +250,13 @@
   <div class="section" id="cekweton">
     <div class="pb-calc">
       <h2>Cek Weton &amp; Watak</h2>
-      <div class="sub">Masukkan tanggal lahirmu — hari dan pasaran dihitung dari kalender Jawa, wataknya dibaca dari kitab.</div>
+      <div class="sub">Ketik tanggal lahirmu (hari-bulan-tahun, mis. 12-08-1995) — hari dan pasaran dihitung dari kalender Jawa, wataknya dibaca dari kitab.</div>
       <div class="pb-field">
         <label for="tgl">Tanggal Lahir</label>
-        <input type="date" id="tgl" min="1900-01-01">
+        <input type="text" id="tgl" inputmode="numeric" autocomplete="off" placeholder="cth: 12-08-1995" aria-label="Tanggal lahir, tulis hari-bulan-tahun">
       </div>
       <button class="pb-btn" onclick="cekWeton()">Lihat Wetonku</button>
-      <div class="pb-err" id="err">Tanggal lahir belum diisi. Pilih dulu tanggalnya ya.</div>
+      <div class="pb-err" id="err">Tulis tanggal lengkapnya ya, mis. 12-08-1995.</div>
 
       <div id="hasil">
         <div class="pb-result-head">
@@ -371,14 +371,28 @@ function hitungWeton(y, m, d) {
   return { hari, pasaran };
 }
 
+function uraiTgl(v) {
+  v = (v || "").trim();
+  let m = v.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+  let d, mo, y;
+  if (m) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+  else if (/^\d{8}$/.test(v)) { d = +v.slice(0, 2); mo = +v.slice(2, 4); y = +v.slice(4); }
+  else return null;
+  const chk = new Date(Date.UTC(y, mo - 1, d));
+  if (chk.getUTCFullYear() !== y || chk.getUTCMonth() !== mo - 1 || chk.getUTCDate() !== d) return null;
+  if (y < 1900 || y > new Date().getFullYear()) return null;
+  return { d, m: mo, y };
+}
+
 function cekWeton() {
   const v = document.getElementById("tgl").value;
   const err = document.getElementById("err");
   const hasil = document.getElementById("hasil");
-  if (!v) { err.style.display = "block"; hasil.classList.remove("show"); return; }
+  const tgl = uraiTgl(v);
+  if (!tgl) { err.style.display = "block"; hasil.classList.remove("show"); return; }
   err.style.display = "none";
 
-  const [y, m, d] = v.split("-").map(Number);
+  const { y, m, d } = tgl;
   const w = hitungWeton(y, m, d);
   const kHari = KUNCI_HARI[w.hari];
   const nH = NEPTU_HARI[kHari], nP = NEPTU_PASARAN[w.pasaran];
@@ -403,6 +417,11 @@ function cekWeton() {
   hasil.classList.add("show");
   setTimeout(() => hasil.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
 }
+
+document.getElementById("tgl").addEventListener("input", (e) => {
+  if (uraiTgl(e.target.value)) cekWeton();
+  else { document.getElementById("err").style.display = "none"; }
+});
 </script>
 
 <script src="/chat-bubble.js?v=7"></script>
