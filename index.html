@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="baiwor_pp_128.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Sans+Javanese&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -68,16 +68,13 @@
       z-index: 0;
     }
 
-    /* ===== SCANLINES OVERLAY ===== */
+    /* ===== FILM GRAIN OVERLAY ===== */
     body::after {
       content: '';
       position: fixed;
       inset: 0;
-      background: repeating-linear-gradient(0deg,
-          transparent,
-          transparent 2px,
-          rgba(0, 0, 0, 0.08) 2px,
-          rgba(0, 0, 0, 0.08) 4px);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.05;
       pointer-events: none;
       z-index: 999;
     }
@@ -94,7 +91,8 @@
       justify-content: space-between;
       padding: 16px 40px;
       background: linear-gradient(180deg, rgba(8, 8, 8, 0.98) 0%, rgba(8, 8, 8, 0) 100%);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     /* Solid navbar setelah 60px scroll via scroll-driven animation;
@@ -135,6 +133,7 @@
     }
 
     .nav-logo img {
+      view-transition-name: brand-logo;
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -583,7 +582,17 @@
     }
 
     .section-title .gold {
-      color: var(--gold);
+      background: linear-gradient(110deg, #f0d080 0%, #c9a84c 35%, #fdf3cc 50%, #c9a84c 65%, #8b6914 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .section-title .gold {
+        animation: gold-sheen 6s ease-in-out infinite;
+      }
     }
 
     /* ===== ABOUT GRID ===== */
@@ -1414,7 +1423,7 @@
     }
 
     .pose-card:hover {
-      transform: translateY(-8px);
+      transform: perspective(900px) rotateY(-4deg) translateY(-8px);
       border-color: rgba(201, 168, 76, 0.6);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(201, 168, 76, 0.25);
     }
@@ -1659,6 +1668,217 @@
   
 
 
+    /* ============================================================
+       MODERN UPGRADE — view transitions, progress, spotlight,
+       parallax hero, pose slide, watermark, marquee, wordmark
+       (modern-web-guidance: cross-document-transitions,
+       interactive-content-reveal, carousel-slide-effects,
+       parallax-scroll-effects, scroll-progress-indicator)
+       ============================================================ */
+
+    /* Transisi antar-halaman ala SPA (Chrome/Edge/Safari; fallback: navigasi biasa) */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+      ::view-transition-old(root) {
+        animation: 0.35s ease-in both vt-out;
+      }
+      ::view-transition-new(root) {
+        animation: 0.35s ease-out both vt-in;
+      }
+    }
+    @keyframes vt-out {
+      to { opacity: 0; }
+    }
+    @keyframes vt-in {
+      from { opacity: 0; translate: 0 10px; }
+    }
+
+    /* Scroll progress bar emas (scroll-driven, tanpa JS) */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        .scroll-progress {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+          transform-origin: 0 50%;
+          animation: grow-progress auto linear;
+          animation-timeline: scroll(root);
+          z-index: 1001;
+          pointer-events: none;
+        }
+      }
+    }
+    @keyframes grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* Sheen emas untuk aksen judul */
+    @keyframes gold-sheen {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    /* Spotlight mengikuti kursor di kartu (eco-card via ::before, pose-card via ::after) */
+    .eco-card::before,
+    .pose-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(201, 168, 76, 0.09), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .eco-card:hover::before,
+    .pose-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Pose carousel: kartu "hidup" saat masuk/keluar scrollport (scroll-driven) */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .pose-card {
+          animation: pose-slide auto linear both;
+          animation-timeline: view(inline);
+        }
+      }
+    }
+    @keyframes pose-slide {
+      0% { scale: 0.9; opacity: 0.45; }
+      50% { scale: 1; opacity: 1; }
+      100% { scale: 0.9; opacity: 0.45; }
+    }
+
+    /* Hero parallax multi-layer (scroll-driven; entrance asli dipertahankan) */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        .hero-content {
+          animation: fadeSlideUp 1s ease both, hero-drift-a auto linear both;
+          animation-timeline: auto, scroll(root);
+          animation-range: normal, 0 100vh;
+        }
+        .hero-mascot {
+          animation: fadeIn 1.2s ease both, hero-drift-b auto linear both;
+          animation-delay: 0.3s, 0s;
+          animation-timeline: auto, scroll(root);
+          animation-range: normal, 0 100vh;
+        }
+        .hero-glow {
+          animation: hero-drift-c auto linear both;
+          animation-timeline: scroll(root);
+          animation-range: 0 100vh;
+        }
+        .ornament {
+          animation: hero-drift-b auto linear both;
+          animation-timeline: scroll(root);
+          animation-range: 0 100vh;
+        }
+      }
+    }
+    @keyframes hero-drift-a {
+      to { translate: 0 -70px; opacity: 0.25; }
+    }
+    @keyframes hero-drift-b {
+      to { translate: 0 55px; }
+    }
+    @keyframes hero-drift-c {
+      to { translate: 0 -110px; }
+    }
+
+    /* Watermark budaya: aksara Jawa & gunungan */
+    #tentang {
+      overflow: clip;
+    }
+    .wm {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .wm-jawa {
+      top: -50px;
+      right: -30px;
+      font-family: 'Noto Sans Javanese', serif;
+      font-size: clamp(180px, 26vw, 380px);
+      line-height: 1;
+      color: rgba(201, 168, 76, 0.05);
+    }
+    .wm-gunungan {
+      top: 50%;
+      right: 4%;
+      width: 300px;
+      height: 420px;
+      transform: translateY(-50%);
+      background: url('/baiwor_gunungan.webp') center / contain no-repeat;
+      opacity: 0.06;
+    }
+
+    /* Marquee ekosistem */
+    .marquee-section {
+      overflow: hidden;
+      padding: 26px 0;
+      border-top: 1px solid rgba(201, 168, 76, 0.12);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+    }
+    .marquee-set {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      padding-right: 42px;
+      white-space: nowrap;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.55);
+    }
+    .marquee-set .dot {
+      color: rgba(201, 168, 76, 0.35);
+      font-size: 0.7rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .marquee-track {
+        animation: marquee 42s linear infinite;
+      }
+      .marquee-section:hover .marquee-track {
+        animation-play-state: paused;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-section {
+        overflow-x: auto;
+      }
+    }
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* Footer wordmark raksasa */
+    .footer-wordmark {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(90px, 15vw, 230px);
+      line-height: 0.9;
+      text-align: center;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201, 168, 76, 0.22);
+      user-select: none;
+      margin-bottom: -0.08em;
+      padding-top: 30px;
+    }
+
   </style>
 
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -1686,15 +1906,15 @@
   <meta property="og:title" content="bAIwor — AI Agent Kabupaten Banyumas">
   <meta property="og:description" content="bAIwor adalah AI Agent untuk warga Kabupaten Banyumas. Chat AI gratis tentang wisata Baturraden, kuliner Mendoan, budaya Bawor, dan informasi Purwokerto. Tersedia 24/7.">
   <meta property="og:site_name" content="bAIwor — AI Agent Kabupaten Banyumas">
-  <meta property="og:image" content="https://baiwor.my.id/bAIwor_pp.png">
-  <meta property="og:image:width" content="400">
-  <meta property="og:image:height" content="400">
+  <meta property="og:image" content="https://baiwor.my.id/og_baiwor.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="bAIwor — Maskot AI Agent Kabupaten Banyumas">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="bAIwor — AI Agent Kabupaten Banyumas">
   <meta name="twitter:description" content="bAIwor adalah AI Agent untuk warga Kabupaten Banyumas. Chat AI gratis tentang wisata Baturraden, kuliner Mendoan, budaya Bawor, dan informasi Purwokerto. Tersedia 24/7.">
-  <meta name="twitter:image" content="https://baiwor.my.id/bAIwor_pp.png">
+  <meta name="twitter:image" content="https://baiwor.my.id/og_baiwor.png">
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
@@ -1783,6 +2003,8 @@
 
 <body id="top">
 
+  <div class="scroll-progress" aria-hidden="true"></div>
+
   <!-- NAVBAR -->
   <nav>
     <a href="/" class="nav-logo" aria-label="bAIwor Home">
@@ -1868,6 +2090,7 @@
 
   <!-- ABOUT SECTION -->
   <section class="section" id="tentang">
+    <div class="wm wm-jawa" aria-hidden="true">ꧧ꧚ꦸꧩ꧱</div>
     <div class="about-grid">
       <div class="about-text reveal">
         <div class="section-tag">Tentang bAIwor</div>
@@ -1906,9 +2129,11 @@
 
   <!-- WELCOME VIDEO -->
   <section style="text-align:center; padding: 60px 5% 20px; position:relative; z-index:1;">
+    <div class="wm wm-gunungan" aria-hidden="true"></div>
     <div id="videoWrap" style="position:relative; display:inline-block; max-width:480px; width:100%; cursor:pointer;" onclick="playVideo()">
-      <video id="baiworVideo" muted playsinline preload="none" poster="poster.jpg"
+      <video id="baiworVideo" muted playsinline preload="none" poster="poster.webp"
         style="width:100%; border-radius:12px; border:1px solid rgba(201,168,76,0.3); box-shadow:0 8px 40px rgba(0,0,0,0.5); display:block;">
+        <source src="baiwor_welcome.webm" type="video/webm">
         <source src="baiwor_welcome.mp4" type="video/mp4">
       </video>
       <div id="playOverlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.35); border-radius:12px; transition:opacity 0.3s;">
@@ -2319,8 +2544,21 @@
 
   </section>
 
+  <!-- MARQUEE EKOSISTEM -->
+  <section class="marquee-section" aria-label="Ekosistem dan kolaborasi bAIwor">
+    <div class="marquee-track">
+      <div class="marquee-set">
+        <span>GMI Cloud</span><span class="dot">◆</span><span>Puraikerto</span><span class="dot">◆</span><span>Primbon Betaljemur</span><span class="dot">◆</span><span>Agentik</span><span class="dot">◆</span><span>bAIwor Code</span><span class="dot">◆</span><span>Chat bAIwor</span><span class="dot">◆</span>
+      </div>
+      <div class="marquee-set" aria-hidden="true">
+        <span>GMI Cloud</span><span class="dot">◆</span><span>Puraikerto</span><span class="dot">◆</span><span>Primbon Betaljemur</span><span class="dot">◆</span><span>Agentik</span><span class="dot">◆</span><span>bAIwor Code</span><span class="dot">◆</span><span>Chat bAIwor</span><span class="dot">◆</span>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer id="kontak">
+    <div class="footer-wordmark" aria-hidden="true">bAIwor</div>
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo-wrap">
@@ -2483,6 +2721,20 @@
           track.scrollTo({ left: i * getScrollStep(), behavior: 'smooth' });
         });
       });
+    })();
+
+    // Spotlight mengikuti kursor pada kartu (modern-web-guidance: interactive-content-reveal)
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!matchMedia('(pointer: fine)').matches) return;
+      document.addEventListener('pointermove', function (e) {
+        if (!e.target || !e.target.closest) return;
+        var card = e.target.closest('.eco-card, .pose-card');
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100) + '%');
+        card.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100) + '%');
+      }, { passive: true });
     })();
   </script>
 

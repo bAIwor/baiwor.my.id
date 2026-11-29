@@ -95,6 +95,7 @@ a:hover { color: var(--gold); text-decoration: underline; }
   height: 100%;
   object-fit: cover;
   display: block;
+  view-transition-name: brand-logo;
 }
 
 .nav-title {
@@ -663,3 +664,35 @@ body[class*="theme-"] .site-footer {
   border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
 body[class*="theme-"] .site-footer a { color: var(--accent); }
+
+
+/* ===== MODERN UPGRADE — view transitions, selection, focus ===== */
+
+/* Transisi antar-halaman ala SPA (selaras dengan beranda) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 0.35s ease-in both vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.35s ease-out both vt-in;
+  }
+}
+@keyframes vt-out {
+  to { opacity: 0; }
+}
+@keyframes vt-in {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+::selection {
+  background: rgba(201, 168, 76, 0.28);
+  color: #fdf8f0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
