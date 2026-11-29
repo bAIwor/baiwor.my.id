@@ -2034,17 +2034,17 @@
   <!-- WELCOME VIDEO -->
   <section style="text-align:center; padding: 60px 5% 20px; position:relative; z-index:1;">
     <div class="wm wm-gunungan" aria-hidden="true"></div>
-    <div id="videoWrap" style="position:relative; display:inline-block; max-width:480px; width:100%; cursor:pointer;" onclick="playVideo()">
+    <div id="videoWrap" style="position:relative; display:inline-block; max-width:480px; width:100%;">
       <video id="baiworVideo" muted playsinline preload="none" poster="poster.webp"
         style="width:100%; border-radius:12px; border:1px solid rgba(201,168,76,0.3); box-shadow:0 8px 40px rgba(0,0,0,0.5); display:block;">
-        <source src="baiwor_welcome.webm" type="video/webm">
+        <source src="baiwor_welcome.webm?v=2" type="video/webm">
         <source src="baiwor_welcome.mp4" type="video/mp4">
       </video>
-      <div id="playOverlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.35); border-radius:12px; transition:opacity 0.3s;">
-        <div style="width:64px;height:64px;border-radius:50%;background:rgba(201,168,76,0.9);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.5);">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#080808"><polygon points="8,5 20,12 8,19"/></svg>
-        </div>
-      </div>
+      <button type="button" id="playOverlay" aria-label="Putar video perkenalan bAIwor" onclick="playVideo()" style="position:absolute; inset:0; width:100%; border:0; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.35); border-radius:12px; transition:opacity 0.3s;">
+        <span style="width:64px;height:64px;border-radius:50%;background:rgba(201,168,76,0.9);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.5);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#080808" aria-hidden="true"><polygon points="8,5 20,12 8,19"/></svg>
+        </span>
+      </button>
     </div>
   </section>
   <script>
@@ -2052,6 +2052,7 @@
     const v = document.getElementById('baiworVideo');
     const o = document.getElementById('playOverlay');
     v.muted = false;
+    v.volume = 1;
     v.controls = true;
     v.play();
     o.style.opacity = '0';
