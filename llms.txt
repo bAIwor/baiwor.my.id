@@ -1,0 +1,36 @@
+# bAIwor
+
+> bAIwor (PT bAIwor Agentic Indonesia) is an AI Agent and local digital platform for Kabupaten Banyumas & Purwokerto, Central Java, Indonesia — inspired by the traditional Bawor/Bagong mascot, offering 24/7 free local AI chat, AI literacy (Sinau), digitalized Javanese Primbon, and Web3/Agentic tools.
+
+All public pages on `baiwor.my.id` are open to AI search and agent crawlers (see `robots.txt` with `Content-Signal: search=yes, ai-train=yes, ai-input=yes`). Content is primarily in Indonesian and Banyumasan (Ngapak).
+
+## Core Pages
+
+- [Beranda](https://baiwor.my.id/): Main overview of bAIwor — AI Agent Kabupaten Banyumas, mission, and quick access to services.
+- [Tentang bAIwor](https://baiwor.my.id/tentang): Story, vision, mission, and roadmap behind the Bawor-to-AI-Agent transformation in Purwokerto, Banyumas.
+- [Layanan](https://baiwor.my.id/layanan): Free local AI chat services and AI agent solutions for Purwokerto and Banyumas residents & businesses.
+- [Sinau AI](https://baiwor.my.id/sinau): Beginner-friendly AI and AI Agent education written in relaxed Banyumasan/Indonesian style (prompting tips, myths vs facts, ethics, glossary).
+- [Primbon bAIwor](https://baiwor.my.id/primbon/): Digitalized Javanese weton & character lookup based on Kitab Primbon Betaljemur Adammakna.
+- [Kontak](https://baiwor.my.id/kontak): Official contact channels (WhatsApp +62 899-2120-123, support@baiwor.my.id, Purwokerto, Central Java, daily 10:00–22:00 WIB).
+
+## Interactive Apps & Agent Resources
+
+- [bAIwor AI Chat](https://chat.baiwor.my.id/): Free 24/7 conversational AI agent for Banyumas tourism (Baturraden), local culinary (Mendoan), culture, and Purwokerto info.
+- [bAIwor Passport](https://baiwor.my.id/passport/): bAIwor Passport dApp portal.
+- [bAIwor Passport Agent Skill](https://baiwor.my.id/passport/agent-skill.md): Machine-readable Markdown skill guide for AI agents interacting with bAIwor Passport.
+
+## Official Channels
+
+- [X (Twitter) — @web3myid](https://x.com/web3myid): Official X account for bAIwor updates, agentic experiments, and Web3 community posts.
+- [YouTube — @baiwor](https://www.youtube.com/@baiwor): Official YouTube channel & Shorts featuring bAIwor AI videos and tutorials.
+- [TikTok — @baiwor.agentic.indonesia](https://www.tiktok.com/@baiwor.agentic.indonesia): Official TikTok channel for short-form AI & Banyumas content.
+- [GitHub — Baiwor](https://github.com/Baiwor): Open-source repositories, agent skills, and projects by bAIwor.
+
+## Ecosystem & Metadata
+
+- [Agentik](https://agentik.my.id/): Partner AI/agentic portal in the bAIwor ecosystem.
+- [Puraikerto](https://puraikerto.my.id/): Purwokerto local digital project in the bAIwor ecosystem.
+- [Sitemap](https://baiwor.my.id/sitemap.xml): XML sitemap of core public URLs.
+- [Robots.txt](https://baiwor.my.id/robots.txt): Crawler permissions and AI Content-Signal policy.
+- [Privacy Policy](https://baiwor.my.id/privacy): Privacy policy for bAIwor services.
+- [Terms of Service](https://baiwor.my.id/terms): Terms of service for bAIwor services.
